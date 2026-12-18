@@ -57,6 +57,9 @@ try{var t=localStorage.getItem('xwz-theme');if(t==='light'||t==='dark')document.
     --term-muted:#7d8797;
     --term-ok:#3ddc84;
     --term-warn:#ffb86b;
+    --term-border:rgba(255,255,255,.13);
+    --term-bar:rgba(255,255,255,.025);
+    --term-glow:rgba(76,225,194,.10);
     color-scheme:dark;
   }
   html[data-theme="light"]{
@@ -79,6 +82,18 @@ try{var t=localStorage.getItem('xwz-theme');if(t==='light'||t==='dark')document.
     --glow-2:rgba(70,100,230,.06);
     --cursor-glow:rgba(11,154,130,.075);
     --shadow:0 24px 60px -32px rgba(15,30,25,.22);
+    --term-bg-a:#ffffff;
+    --term-bg-b:#eef2f0;
+    --term-line:rgba(12,22,28,.10);
+    --term-text:#0d1519;
+    --term-acc:#0b9a82;
+    --term-soft:#3e4b55;
+    --term-muted:#687482;
+    --term-ok:#178a4c;
+    --term-warn:#a8590a;
+    --term-border:rgba(12,22,28,.14);
+    --term-bar:rgba(12,22,28,.025);
+    --term-glow:rgba(11,154,130,.08);
     color-scheme:light;
   }
 
@@ -294,21 +309,22 @@ try{var t=localStorage.getItem('xwz-theme');if(t==='light'||t==='dark')document.
     .stat:nth-child(n+3){border-top:1px solid var(--line)}
   }
 
-  /* ================= terminal (always dark) ================= */
+  /* ================= terminal (follows theme) ================= */
   .term{
     position:relative;overflow:hidden;border-radius:18px;
-    border:1px solid rgba(255,255,255,.13);
+    border:1px solid var(--term-border);
+    transition:border-color .35s ease,background .35s ease,color .35s ease;
     background:linear-gradient(170deg,var(--term-bg-a),var(--term-bg-b) 62%);
     box-shadow:var(--shadow);
     color:var(--term-text);
   }
   .term::before{
     content:"";position:absolute;inset:0;pointer-events:none;
-    background:radial-gradient(420px 190px at 78% -10%,rgba(76,225,194,.10),transparent 70%);
+    background:radial-gradient(420px 190px at 78% -10%,var(--term-glow),transparent 70%);
   }
   .term-bar{
     display:flex;align-items:center;gap:7px;padding:11px 15px;
-    border-bottom:1px solid var(--term-line);background:rgba(255,255,255,.025);
+    border-bottom:1px solid var(--term-line);background:var(--term-bar);
   }
   .tdot{width:10px;height:10px;border-radius:50%}
   .tdot.r{background:#ff5f57}.tdot.y{background:#febc2e}.tdot.g{background:#28c840}

@@ -6,20 +6,20 @@
 <title>XiaoWZ - Personal Homepage</title>
 <meta name="description" content="XiaoWZ — independent researcher working on Apple bootchains, iBoot patching, SHSH downgrades and custom IPSWs.">
 <link rel="canonical" href="https://xiaowz.top/">
-<link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="icon" href="favicon.ico" sizes="any">
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/icons/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="XiaoWZ">
 <meta property="og:url" content="https://xiaowz.top/">
 <meta property="og:title" content="XiaoWZ - Personal Homepage">
 <meta property="og:description" content="Just a regular developer. Research on boot paths Apple never intended these devices to run.">
-<meta property="og:image" content="https://xiaowz.top/og.png">
+<meta property="og:image" content="https://xiaowz.top/assets/images/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@xiaowz_tech">
 <meta name="twitter:title" content="XiaoWZ - Personal Homepage">
 <meta name="twitter:description" content="Just a regular developer. Research on boot paths Apple never intended these devices to run.">
-<meta name="twitter:image" content="https://xiaowz.top/og.png">
+<meta name="twitter:image" content="https://xiaowz.top/assets/images/og.png">
 
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%230a0b0d'/><text y='72' x='50' text-anchor='middle' font-size='62' font-family='monospace' fill='%234ce1c2'>W</text></svg>">
 <script>
@@ -432,6 +432,79 @@ try{var t=localStorage.getItem('xwz-theme');if(t==='light'||t==='dark')document.
     .tl-main{padding-left:18px;padding-bottom:24px}
   }
 
+  /* ================= support ================= */
+  .sponsor{
+    position:relative;cursor:pointer;user-select:none;outline:none;
+  }
+  .sponsor:focus-visible{outline:none}
+  .sponsor:focus-visible .sp-cta{outline:2px solid var(--accent);outline-offset:5px;border-radius:4px}
+  .sp-copy{position:relative}
+  .sp-text{color:var(--text-soft);font-size:14.5px;line-height:1.78;margin-top:14px;max-width:560px}
+  .sp-note{font-family:var(--mono);font-size:11.5px;color:var(--muted);margin-top:16px;letter-spacing:.02em}
+  .sp-cta{
+    position:relative;display:inline-flex;align-items:center;gap:8px;margin-top:18px;
+    color:var(--accent);font-size:13px;font-weight:500;line-height:1.2;white-space:nowrap;
+    transition:color .24s;
+  }
+  .sp-cta .qr-ic{flex:0 0 auto;opacity:.85}
+  .sp-cta .t-close{display:none}
+  .sp-cta .chev{
+    flex:0 0 auto;transform-origin:50% 50%;transform:rotate(0deg);
+    transition:transform .3s cubic-bezier(.4,0,.2,1);
+  }
+  .sponsor:hover .sp-cta{color:var(--text)}
+  .sponsor.open .sp-cta{color:var(--accent)}
+  .sponsor.open .sp-cta .t-open{display:none}
+  .sponsor.open .sp-cta .t-close{display:inline}
+  .sponsor.open .sp-cta .chev{transform:rotate(180deg)}
+  .qr-panel{
+    max-height:0;overflow:hidden;
+    transition:max-height .55s cubic-bezier(.22,1,.36,1);
+  }
+  .sponsor.open .qr-panel{max-height:400px}
+  .qr-inner{
+    display:flex;flex-direction:column;align-items:center;margin-top:34px;padding-top:32px;
+    border-top:1px solid var(--line);
+    opacity:0;transform:translateY(-10px);
+    transition:opacity .28s ease,transform .4s cubic-bezier(.22,1,.36,1);
+  }
+  .sponsor.open .qr-inner{
+    opacity:1;transform:none;
+    transition:opacity .45s ease .1s,transform .5s cubic-bezier(.22,1,.36,1) .05s;
+  }
+  .qr-row{display:flex;align-items:flex-start;justify-content:center;gap:34px;flex-wrap:wrap}
+  .qr-item{
+    display:flex;flex-direction:column;align-items:center;
+    opacity:0;transform:translateY(8px);
+    transition:opacity .24s ease,transform .35s ease;
+  }
+  .sponsor.open .qr-item{
+    opacity:1;transform:none;
+    transition:opacity .45s ease .16s,transform .5s cubic-bezier(.22,1,.36,1) .12s;
+  }
+  .sponsor.open .qr-item:nth-child(2){transition-delay:.22s,.18s}
+  .qr{
+    width:180px;height:180px;display:grid;place-items:center;
+  }
+  .qr img{
+    width:100%;height:100%;object-fit:contain;display:block;
+    filter:invert(1);transition:filter .35s ease;
+  }
+  html[data-theme="light"] .qr img{filter:none}
+  .qr-cap{font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);text-align:center;margin-top:12px}
+  @media(max-width:760px){
+    .qr-row{gap:24px}
+    .qr{width:135px;height:135px}
+    .qr-inner{margin-top:26px;padding-top:24px}
+  }
+  @media(max-width:360px){
+    .qr-row{gap:12px}
+    .qr{width:135px;height:135px}
+  }
+  @media(prefers-reduced-motion:reduce){
+    .qr-panel,.qr-inner,.qr-item{transition:none}
+  }
+
   /* ================= cta ================= */
   .cta{
     position:relative;overflow:hidden;border:1px solid var(--line-strong);border-radius:22px;padding:52px 44px;
@@ -479,6 +552,7 @@ try{var t=localStorage.getItem('xwz-theme');if(t==='light'||t==='dark')document.
       <a href="#work">Work</a>
       <a href="#stack">Stack</a>
       <a href="#log">Timeline</a>
+      <a href="#support">Support</a>
     </nav>
     <div class="tools">
       <button class="icon-btn" id="themeBtn" type="button" aria-label="Switch colour theme" title="Switch theme">
@@ -647,7 +721,7 @@ try{var t=localStorage.getItem('xwz-theme');if(t==='light'||t==='dark')document.
     <div class="wrap">
       <div class="sec-head reveal">
         <div>
-          <div class="eyebrow"><b>02</b> Selected work</div>
+          <div class="eyebrow"><b>02</b> Research output</div>
           <h2 class="sec">Projects</h2>
           <p class="sec-sub">Five public repositories — four about legacy devices, plus the homepage you're reading.</p>
         </div>
@@ -870,6 +944,40 @@ try{var t=localStorage.getItem('xwz-theme');if(t==='light'||t==='dark')document.
     </div>
   </section>
 
+  <!-- ================= SUPPORT ================= -->
+  <section id="support">
+    <div class="wrap">
+      <div class="sponsor reveal" id="tipBox" role="button" tabindex="0" aria-expanded="false" aria-controls="tipQr" aria-label="Sponsor &amp; support — show or hide the QR code">
+        <div class="sp-copy">
+          <div class="eyebrow"><b>05</b> Support</div>
+          <h2 class="sec">Help me recoup a bit</h2>
+          <p class="sp-text">All of this is built in spare time with old devices and plenty of trial and error.
+            If it helped you out, you'd like to see more abandoned machines boot again, or you just want to keep me tinkering, feel free to chip in — it goes straight toward running models, which helps speed up new projects.</p>
+          <p class="sp-note">Tips are completely optional. Projects stay open source, and nothing is gated behind a donation.</p>
+          <div class="sp-cta" aria-hidden="true">
+            <svg class="qr-ic" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.4"/><rect x="14" y="3" width="7" height="7" rx="1.4"/><rect x="3" y="14" width="7" height="7" rx="1.4"/><path d="M14 14h3v3h-3zM20 14v.01M14 20h.01M17 17h.01M20 20v.01"/></svg>
+            <span class="t-open">Show QR code</span><span class="t-close">Hide QR code</span>
+            <svg class="chev" width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg>
+          </div>
+        </div>
+        <div class="qr-panel" id="tipQr">
+          <div class="qr-inner">
+            <div class="qr-row">
+              <div class="qr-item">
+                <div class="qr"><img src="assets/support/support-qr-wechat.svg?v=6" alt="WeChat Pay QR code" width="180" height="180"></div>
+                <div class="qr-cap">WeChat Pay</div>
+              </div>
+              <div class="qr-item">
+                <div class="qr"><img src="assets/support/support-qr-alipay.svg?v=6" alt="Alipay QR code" width="180" height="180"></div>
+                <div class="qr-cap">Alipay</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- ================= CTA ================= -->
   <section style="padding-top:24px">
     <div class="wrap">
@@ -974,7 +1082,7 @@ try{var t=localStorage.getItem('xwz-theme');if(t==='light'||t==='dark')document.
   prog();
 
   // nav highlight
-  var secs = ['about','work','stack','log'].map(function(id){ return document.getElementById(id); });
+  var secs = ['about','work','stack','log','support'].map(function(id){ return document.getElementById(id); });
   var links = document.querySelectorAll('nav.links a');
   function spy(){
     var y = window.scrollY + 120, cur = '';
@@ -985,6 +1093,19 @@ try{var t=localStorage.getItem('xwz-theme');if(t==='light'||t==='dark')document.
   }
   window.addEventListener('scroll', spy, {passive:true});
   spy();
+
+  // support card: whole card is a button, collapsed by default
+  var tipBox = document.getElementById('tipBox');
+  if(tipBox){
+    var toggleTip = function(){
+      var open = tipBox.classList.toggle('open');
+      tipBox.setAttribute('aria-expanded', open ? 'true' : 'false');
+    };
+    tipBox.addEventListener('click', toggleTip);
+    tipBox.addEventListener('keydown', function(e){
+      if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); toggleTip(); }
+    });
+  }
 
   // avatar fallback: swap the failed image for a letter tile
   function fallback(img, make){

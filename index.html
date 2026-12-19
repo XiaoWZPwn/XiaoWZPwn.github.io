@@ -401,6 +401,7 @@ try{var t=localStorage.getItem('xwz-theme');if(t==='light'||t==='dark')document.
   .lang .dot{width:8px;height:8px;border-radius:50%;background:var(--lc,#888);box-shadow:0 0 8px var(--lc,#888)}
   .card-foot .star{display:inline-flex;align-items:center;gap:5px;margin-left:auto}
   .card-foot .star svg{opacity:.75}
+  .card-foot .star-count{font-variant-numeric:tabular-nums}
 
   /* ================= stack ================= */
   .langbars{display:flex;flex-direction:column;gap:17px;margin-top:28px}
@@ -632,7 +633,7 @@ try{var t=localStorage.getItem('xwz-theme');if(t==='light'||t==='dark')document.
 
           <div class="stats">
             <div class="stat"><div class="n">5</div><div class="l">PUBLIC REPOS</div></div>
-            <div class="stat"><div class="n">20<em>★</em></div><div class="l">STARS EARNED</div></div>
+            <div class="stat"><div class="n"><span id="statStars">20</span><em>★</em></div><div class="l">STARS EARNED</div></div>
             <div class="stat"><div class="n">8</div><div class="l">FOLLOWERS</div></div>
             <div class="stat"><div class="n">2025<em>—</em></div><div class="l">SINCE</div></div>
           </div>
@@ -744,9 +745,9 @@ try{var t=localStorage.getItem('xwz-theme');if(t==='light'||t==='dark')document.
           <div class="card-foot">
             <span class="lang"><i class="dot" style="--lc:#5b9bd5"></i>Python</span>
             <span class="lang" style="opacity:.6"><i class="dot" style="--lc:#8b98a8"></i>C</span>
-            <span class="star">
+            <span class="star" data-repo="Aster">
               <svg width="12" height="12" viewBox="0 0 16 16" fill="currentColor"><path d="M8 .25l2.36 4.78 5.28.77-3.82 3.72.9 5.26L8 12.3l-4.72 2.48.9-5.26L.36 5.8l5.28-.77L8 .25z"/></svg>
-              4
+              <span class="star-count">4</span>
             </span>
           </div>
         </a>
@@ -762,9 +763,9 @@ try{var t=localStorage.getItem('xwz-theme');if(t==='light'||t==='dark')document.
              Built on the Legacy-iOS-Kit toolchain; the original project is unchanged.</p>
           <div class="card-foot">
             <span class="lang"><i class="dot" style="--lc:#a3d94f"></i>Shell</span>
-            <span class="star">
+            <span class="star" data-repo="5c6-iBoot-Patcher">
               <svg width="12" height="12" viewBox="0 0 16 16" fill="currentColor"><path d="M8 .25l2.36 4.78 5.28.77-3.82 3.72.9 5.26L8 12.3l-4.72 2.48.9-5.26L.36 5.8l5.28-.77L8 .25z"/></svg>
-              5
+              <span class="star-count">5</span>
             </span>
           </div>
         </a>
@@ -779,9 +780,9 @@ try{var t=localStorage.getItem('xwz-theme');if(t==='light'||t==='dark')document.
              that scripts Kaiden's downgrade approach. Archived now; a derivative project continues the work.</p>
           <div class="card-foot">
             <span class="lang"><i class="dot" style="--lc:#a3d94f"></i>Shell</span>
-            <span class="star">
+            <span class="star" data-repo="5c-Six">
               <svg width="12" height="12" viewBox="0 0 16 16" fill="currentColor"><path d="M8 .25l2.36 4.78 5.28.77-3.82 3.72.9 5.26L8 12.3l-4.72 2.48.9-5.26L.36 5.8l5.28-.77L8 .25z"/></svg>
-              5
+              <span class="star-count">5</span>
             </span>
           </div>
         </a>
@@ -798,9 +799,9 @@ try{var t=localStorage.getItem('xwz-theme');if(t==='light'||t==='dark')document.
           <div class="card-foot">
             <span class="lang"><i class="dot" style="--lc:#8b98a8"></i>C</span>
             <span class="lang" style="opacity:.6"><i class="dot" style="--lc:#5b9bd5"></i>Python</span>
-            <span class="star">
+            <span class="star" data-repo="iphonese-ios16.6.1">
               <svg width="12" height="12" viewBox="0 0 16 16" fill="currentColor"><path d="M8 .25l2.36 4.78 5.28.77-3.82 3.72.9 5.26L8 12.3l-4.72 2.48.9-5.26L.36 5.8l5.28-.77L8 .25z"/></svg>
-              6
+              <span class="star-count">6</span>
             </span>
           </div>
         </a>
@@ -815,9 +816,9 @@ try{var t=localStorage.getItem('xwz-theme');if(t==='light'||t==='dark')document.
              served on the custom domain xiaowz.top. Dark and light themes, a terminal-style intro, and the projects above collected in one place.</p>
           <div class="card-foot">
             <span class="lang"><i class="dot" style="--lc:#e34c26"></i>HTML</span>
-            <span class="star">
+            <span class="star" data-repo="XiaoWZPwn.github.io">
               <svg width="12" height="12" viewBox="0 0 16 16" fill="currentColor"><path d="M8 .25l2.36 4.78 5.28.77-3.82 3.72.9 5.26L8 12.3l-4.72 2.48.9-5.26L.36 5.8l5.28-.77L8 .25z"/></svg>
-              0
+              <span class="star-count">0</span>
             </span>
           </div>
         </a>
@@ -1105,6 +1106,74 @@ try{var t=localStorage.getItem('xwz-theme');if(t==='light'||t==='dark')document.
     tipBox.addEventListener('keydown', function(e){
       if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); toggleTip(); }
     });
+  }
+
+  // live GitHub star counts (one API call per 5 minutes, cached in localStorage; static numbers are the fallback)
+  var starEls = Array.prototype.slice.call(document.querySelectorAll('.star[data-repo]'));
+  var starTotal = document.getElementById('statStars');
+  if(starEls.length && 'fetch' in window){
+    var STAR_CACHE = 'xwz-gh-stars-v1';
+    var STAR_TTL = 5 * 60 * 1000;
+    var starMap = function(n){
+      n = Number(n) || 0;
+      return n >= 1000 ? (n / 1000).toFixed(1).replace(/\.0$/, '') + 'k' : String(n);
+    };
+    var applyStars = function(data){
+      if(!data || !data.repos) return;
+      starEls.forEach(function(el){
+        var key = (el.getAttribute('data-repo') || '').toLowerCase();
+        if(Object.prototype.hasOwnProperty.call(data.repos, key)){
+          var count = el.querySelector('.star-count');
+          if(count) count.textContent = starMap(data.repos[key]);
+        }
+      });
+      if(starTotal && typeof data.total === 'number') starTotal.textContent = starMap(data.total);
+    };
+    var starCache = null;
+    try{
+      var rawStars = JSON.parse(localStorage.getItem(STAR_CACHE) || 'null');
+      if(rawStars && rawStars.data && rawStars.t) starCache = rawStars;
+    }catch(e){}
+    if(starCache) applyStars(starCache.data);
+    var starBusy = false;
+    var refreshStars = function(){
+      if(starBusy || (starCache && Date.now() - starCache.t < STAR_TTL)) return;
+      starBusy = true;
+      var opts = {headers:{'Accept':'application/vnd.github+json'}};
+      var ctrl = null, timer = null;
+      if('AbortController' in window){
+        ctrl = new AbortController();
+        opts.signal = ctrl.signal;
+        timer = setTimeout(function(){ ctrl.abort(); }, 8000);
+      }
+      fetch('https://api.github.com/users/XiaoWZPwn/repos?per_page=100&type=owner&sort=updated', opts)
+        .then(function(res){
+          if(!res.ok) throw new Error('GitHub API ' + res.status);
+          return res.json();
+        })
+        .then(function(repos){
+          if(!Array.isArray(repos)) throw new Error('Unexpected GitHub response');
+          var reposMap = {}, total = 0;
+          repos.forEach(function(r){
+            if(!r || typeof r.name !== 'string') return;
+            var n = Number(r.stargazers_count) || 0;
+            reposMap[r.name.toLowerCase()] = n;
+            total += n;
+          });
+          var data = {repos: reposMap, total: total};
+          starCache = {t: Date.now(), data: data};
+          applyStars(data);
+          try{ localStorage.setItem(STAR_CACHE, JSON.stringify(starCache)); }catch(e){}
+        })
+        .catch(function(){})
+        .then(function(){
+          starBusy = false;
+          if(timer) clearTimeout(timer);
+        });
+    };
+    refreshStars();
+    setInterval(refreshStars, STAR_TTL);
+    document.addEventListener('visibilitychange', function(){ if(!document.hidden) refreshStars(); });
   }
 
   // avatar fallback: swap the failed image for a letter tile

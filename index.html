@@ -347,10 +347,12 @@ try{var t=localStorage.getItem('xwz-theme');if(t==='light'||t==='dark')document.
 
   /* ================= about ================= */
   .split{display:grid;grid-template-columns:1.02fr .98fr;gap:56px;align-items:start}
+  @media(min-width:901px){#about .split{align-items:center}}
   @media(max-width:900px){.split{grid-template-columns:1fr;gap:40px}}
   .prose{font-size:15px;color:var(--text-soft);line-height:1.74;margin-top:16px;max-width:100%}
   .prose strong{color:var(--text);font-weight:500}
   .research{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:6px}
+  @media(min-width:901px){#about .research{margin-top:0}}
   @media(max-width:640px){.research{grid-template-columns:1fr}}
   .r-item{
     position:relative;border:1px solid var(--line);border-radius:14px;padding:16px 16px 15px;
@@ -612,6 +614,10 @@ try{var t=localStorage.getItem('xwz-theme');if(t==='light'||t==='dark')document.
             <a class="btn btn-primary" href="#work">
               View projects
               <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
+            </a>
+            <a class="btn btn-ghost" href="https://infodrop.cn/os" target="_blank" rel="noopener">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg>
+              OS support matrix
             </a>
             <a class="btn btn-ghost" href="https://x.com/xiaowz_tech" target="_blank" rel="noopener">
               <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M18.9 1.15h3.68l-8.04 9.19L24 22.85h-7.41l-5.8-7.58-6.64 7.58H.46l8.6-9.83L0 1.15h7.59l5.24 6.93 6.07-6.93zm-1.29 19.5h2.04L6.49 3.24H4.3l13.31 17.41z"/></svg>
